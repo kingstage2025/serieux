@@ -3,21 +3,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serieux</title>
+    <title>Serieux - Dashboard</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
+        :root {
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #dc2626;
         }
-        h1 {
-            color: #333;
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+        }
+
+        .sidebar {
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .menu {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 0.65rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .main {
+            padding: 1.5rem;
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 1.35rem;
+        }
+
+        .subtitle {
+            margin-top: 0.2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .user {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .card h2 {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .value {
+            margin-top: 0.6rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .delta {
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .delta.up { color: var(--success); }
+        .delta.warn { color: var(--warning); }
+        .delta.down { color: var(--danger); }
+
+        .content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .panel-title {
+            margin: 0 0 0.9rem;
+            font-size: 1rem;
+        }
+
+        .chart {
+            height: 220px;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--surface-soft);
+            color: #374151;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.success { background: #dcfce7; color: #166534; }
+        .badge.pending { background: #fef3c7; color: #92400e; }
+        .badge.failed { background: #fee2e2; color: #991b1b; }
+
+        .activity {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .activity li {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem;
+            background: var(--surface-soft);
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .activity small {
+            display: block;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .app {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .menu {
+                grid-auto-flow: column;
+                gap: 0.4rem;
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main {
+                padding: 1rem;
+            }
+
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>Bienvenue sur Serieux</h1>
-    <p>Ceci est la page principale du projet.</p>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">Serieux Pro</div>
+            <nav class="menu">
+                <a href="#" class="active">Tableau de bord</a>
+                <a href="#">Ventes</a>
+                <a href="#">Clients</a>
+                <a href="#">Rapports</a>
+                <a href="#">Paramètres</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Professionnel</h1>
+                    <div class="subtitle">Vue globale de la performance en temps réel</div>
+                </div>
+                <div class="user">Connecté: Admin</div>
+            </header>
+
+            <section class="kpis">
+                <article class="card">
+                    <h2>Chiffre d'affaires</h2>
+                    <div class="value">€ 124 580</div>
+                    <div class="delta up">+12.4% ce mois</div>
+                </article>
+                <article class="card">
+                    <h2>Commandes</h2>
+                    <div class="value">1 842</div>
+                    <div class="delta up">+8.1% ce mois</div>
+                </article>
+                <article class="card">
+                    <h2>Nouveaux clients</h2>
+                    <div class="value">312</div>
+                    <div class="delta warn">+1.9% ce mois</div>
+                </article>
+                <article class="card">
+                    <h2>Taux d'incident</h2>
+                    <div class="value">0.8%</div>
+                    <div class="delta down">-0.3 pt ce mois</div>
+                </article>
+            </section>
+
+            <section class="content">
+                <div class="card">
+                    <h3 class="panel-title">Performance hebdomadaire</h3>
+                    <div class="chart">Zone graphique (intégrable avec Chart.js)</div>
+                </div>
+
+                <div class="card">
+                    <h3 class="panel-title">Activité récente</h3>
+                    <ul class="activity">
+                        <li>Nouvelle commande #4581 <small>Il y a 5 min</small></li>
+                        <li>Paiement confirmé #4579 <small>Il y a 18 min</small></li>
+                        <li>Nouveau client enregistré <small>Il y a 31 min</small></li>
+                        <li>Rapport mensuel généré <small>Il y a 1 h</small></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3 class="panel-title">Dernières transactions</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Client</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TRX-1208</td>
+                            <td>Entreprise Nova</td>
+                            <td>€ 2 450</td>
+                            <td><span class="badge success">Validé</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TRX-1207</td>
+                            <td>Studio Atlas</td>
+                            <td>€ 890</td>
+                            <td><span class="badge pending">En attente</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TRX-1206</td>
+                            <td>Global Tech</td>
+                            <td>€ 1 670</td>
+                            <td><span class="badge failed">Échoué</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
 </body>
 </html>
