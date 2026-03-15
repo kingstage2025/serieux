@@ -3,239 +3,551 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serieux - Dashboard</title>
+    <title>Serieux – Dashboard</title>
     <style>
+        /* ===========================
+           Tokens & variables globales
+           =========================== */
         :root {
-            --bg: #f3f4f6;
+            --bg: #f1f5f9;
             --surface: #ffffff;
             --surface-soft: #f8fafc;
-            --text: #111827;
-            --muted: #6b7280;
-            --border: #e5e7eb;
+            --text: #0f172a;
+            --text-secondary: #374151;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.07);
+            --radius: 12px;
+            --transition: 150ms ease;
+
+            /* Couleurs sémantiques */
             --primary: #2563eb;
+            --primary-light: #eff6ff;
             --success: #16a34a;
-            --warning: #f59e0b;
+            --success-light: #dcfce7;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
             --danger: #dc2626;
+            --danger-light: #fee2e2;
+
+            /* Accents KPI */
+            --kpi-1: #2563eb;
+            --kpi-2: #0891b2;
+            --kpi-3: #7c3aed;
+            --kpi-4: #dc2626;
         }
 
-        * {
+        /* ===========================
+           Reset & base
+           =========================== */
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: "Segoe UI", system-ui, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* ===========================
+           Mise en page principale
+           =========================== */
         .app {
             min-height: 100vh;
             display: grid;
-            grid-template-columns: 250px 1fr;
+            grid-template-columns: 240px 1fr;
         }
 
+        /* ===========================
+           Sidebar
+           =========================== */
         .sidebar {
             background: #0f172a;
-            color: #e5e7eb;
-            padding: 1.5rem 1rem;
+            color: #cbd5e1;
+            padding: 0;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem 1.25rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,.06);
         }
 
         .logo {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .menu {
-            display: grid;
+            color: #f8fafc;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
             gap: 0.5rem;
         }
 
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-section {
+            padding: 1rem 0.75rem;
+            flex: 1;
+        }
+
+        .sidebar-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475569;
+            padding: 0 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
         .menu a {
-            color: #cbd5e1;
+            color: #94a3b8;
             text-decoration: none;
-            padding: 0.65rem 0.75rem;
+            padding: 0.6rem 0.75rem;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: background var(--transition), color var(--transition);
         }
 
-        .menu a:hover,
+        .menu a .nav-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,.06);
+            color: #e2e8f0;
+        }
+
         .menu a.active {
-            background: #1e293b;
-            color: #ffffff;
+            background: rgba(37,99,235,.2);
+            color: #93c5fd;
+            font-weight: 600;
         }
 
+        .sidebar-footer {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid rgba(255,255,255,.06);
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        /* ===========================
+           Contenu principal
+           =========================== */
         .main {
             padding: 1.5rem;
-            display: grid;
+            display: flex;
+            flex-direction: column;
             gap: 1.25rem;
+            min-width: 0;
         }
 
+        /* ===========================
+           Topbar
+           =========================== */
         .topbar {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius);
             padding: 1rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            box-shadow: var(--shadow-sm);
         }
 
-        .topbar h1 {
+        .topbar-title h1 {
             margin: 0;
-            font-size: 1.35rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
         }
 
         .subtitle {
-            margin-top: 0.2rem;
+            margin-top: 0.15rem;
             color: var(--muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
-        .user {
-            font-size: 0.9rem;
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .user-role {
+            font-size: 0.78rem;
             color: var(--muted);
         }
 
+        /* ===========================
+           KPI Cards
+           =========================== */
         .kpis {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
         }
 
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.1rem 1rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow var(--transition), transform var(--transition);
+        }
+
+        .kpi-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--kpi-accent, var(--primary));
+        }
+
+        .kpi-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .kpi-card:nth-child(1) { --kpi-accent: var(--kpi-1); }
+        .kpi-card:nth-child(2) { --kpi-accent: var(--kpi-2); }
+        .kpi-card:nth-child(3) { --kpi-accent: var(--kpi-3); }
+        .kpi-card:nth-child(4) { --kpi-accent: var(--kpi-4); }
+
+        .kpi-label {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .kpi-value {
+            margin-top: 0.5rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .kpi-delta {
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kpi-delta.up  { color: var(--success); }
+        .kpi-delta.warn { color: var(--warning); }
+        .kpi-delta.down { color: var(--danger); }
+
+        /* ===========================
+           Panneaux / cards génériques
+           =========================== */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1rem;
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
         }
 
-        .card h2 {
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .panel-title {
             margin: 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .value {
-            margin-top: 0.6rem;
-            font-size: 1.6rem;
+            font-size: 0.95rem;
             font-weight: 700;
+            color: var(--text);
         }
 
-        .delta {
-            margin-top: 0.35rem;
-            font-size: 0.85rem;
+        .panel-badge {
+            font-size: 0.72rem;
             font-weight: 600;
+            color: var(--muted);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
         }
 
-        .delta.up { color: var(--success); }
-        .delta.warn { color: var(--warning); }
-        .delta.down { color: var(--danger); }
-
+        /* ===========================
+           Zone graphique
+           =========================== */
         .content {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 1rem;
         }
 
-        .panel-title {
-            margin: 0 0 0.9rem;
-            font-size: 1rem;
-        }
-
         .chart {
-            height: 220px;
-            border-radius: 10px;
-            border: 1px dashed #cbd5e1;
-            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+            height: 230px;
+            border-radius: 8px;
+            background: linear-gradient(170deg, #eff6ff 0%, #f8fafc 100%);
+            border: 1px dashed #bfdbfe;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: #475569;
-            font-size: 0.95rem;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        .chart-icon {
+            font-size: 2rem;
+            opacity: 0.35;
+        }
+
+        /* ===========================
+           Fil d'activité
+           =========================== */
+        .activity {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .activity li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .activity li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+            margin-top: 0.35rem;
+        }
+
+        .activity-dot.new-order   { background: var(--primary); }
+        .activity-dot.payment     { background: var(--success); }
+        .activity-dot.new-client  { background: #7c3aed; }
+        .activity-dot.report      { background: var(--warning); }
+
+        .activity-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .activity-time {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-top: 0.1rem;
+        }
+
+        /* ===========================
+           Tableau de transactions
+           =========================== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: -0.25rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
+            min-width: 480px;
         }
 
         th, td {
             text-align: left;
-            padding: 0.8rem;
+            padding: 0.75rem 0.9rem;
             border-bottom: 1px solid var(--border);
-            font-size: 0.9rem;
+            font-size: 0.875rem;
         }
 
         th {
             background: var(--surface-soft);
-            color: #374151;
+            color: var(--muted);
             font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
         }
 
-        tr:last-child td {
+        tbody tr {
+            transition: background var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--surface-soft);
+        }
+
+        tbody tr:last-child td {
             border-bottom: none;
         }
 
+        td.ref {
+            font-family: "Courier New", monospace;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        td.amount {
+            font-weight: 600;
+            color: var(--text);
+        }
+
         .badge {
-            display: inline-block;
-            padding: 0.2rem 0.55rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.73rem;
             font-weight: 600;
         }
 
-        .badge.success { background: #dcfce7; color: #166534; }
-        .badge.pending { background: #fef3c7; color: #92400e; }
-        .badge.failed { background: #fee2e2; color: #991b1b; }
-
-        .activity {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            gap: 0.65rem;
+        .badge::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
         }
 
-        .activity li {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.75rem;
-            background: var(--surface-soft);
-            font-size: 0.9rem;
-            color: #374151;
-        }
+        .badge.success { background: var(--success-light); color: #166534; }
+        .badge.pending { background: var(--warning-light); color: #92400e; }
+        .badge.failed  { background: var(--danger-light);  color: #991b1b; }
 
-        .activity small {
-            display: block;
-            color: var(--muted);
-            margin-top: 0.2rem;
-        }
-
+        /* ===========================
+           Responsive – tablette
+           =========================== */
         @media (max-width: 1024px) {
             .app {
                 grid-template-columns: 1fr;
             }
 
             .sidebar {
+                position: static;
+                height: auto;
                 flex-direction: row;
                 align-items: center;
-                justify-content: space-between;
+                padding: 0;
+            }
+
+            .sidebar-brand {
+                padding: 0.85rem 1.25rem;
+                border-bottom: none;
+                border-right: 1px solid rgba(255,255,255,.06);
+            }
+
+            .sidebar-section {
+                flex: 1;
+                padding: 0.6rem 0.75rem;
+            }
+
+            .sidebar-label {
+                display: none;
             }
 
             .menu {
-                grid-auto-flow: column;
-                gap: 0.4rem;
+                flex-direction: row;
+                gap: 0.25rem;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .sidebar-footer {
+                display: none;
             }
 
             .kpis {
@@ -247,117 +559,217 @@
             }
         }
 
+        /* ===========================
+           Responsive – mobile
+           =========================== */
         @media (max-width: 640px) {
             .main {
-                padding: 1rem;
+                padding: 0.875rem;
+                gap: 0.875rem;
             }
 
             .kpis {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .kpi-value {
+                font-size: 1.4rem;
             }
 
             .topbar {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .topbar-user {
+                align-self: flex-start;
+            }
+
+            .user-info {
+                text-align: left;
+            }
+
+            .sidebar-brand .logo span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .kpis {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
     <div class="app">
+        <!-- =================== SIDEBAR =================== -->
         <aside class="sidebar">
-            <div class="logo">Serieux Pro</div>
-            <nav class="menu">
-                <a href="#" class="active">Tableau de bord</a>
-                <a href="#">Ventes</a>
-                <a href="#">Clients</a>
-                <a href="#">Rapports</a>
-                <a href="#">Paramètres</a>
-            </nav>
+            <div class="sidebar-brand">
+                <div class="logo">
+                    <div class="logo-icon">S</div>
+                    <span>Serieux Pro</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Navigation</div>
+                <ul class="menu">
+                    <li><a href="#" class="active">
+                        <span class="nav-icon">◈</span> Tableau de bord
+                    </a></li>
+                    <li><a href="#">
+                        <span class="nav-icon">◎</span> Ventes
+                    </a></li>
+                    <li><a href="#">
+                        <span class="nav-icon">◉</span> Clients
+                    </a></li>
+                    <li><a href="#">
+                        <span class="nav-icon">◇</span> Rapports
+                    </a></li>
+                    <li><a href="#">
+                        <span class="nav-icon">⚙</span> Paramètres
+                    </a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">v1.0 · Mars 2026</div>
         </aside>
 
+        <!-- =================== MAIN =================== -->
         <main class="main">
+
+            <!-- Topbar -->
             <header class="topbar">
-                <div>
+                <div class="topbar-title">
                     <h1>Dashboard Professionnel</h1>
                     <div class="subtitle">Vue globale de la performance en temps réel</div>
                 </div>
-                <div class="user">Connecté: Admin</div>
+                <div class="topbar-user">
+                    <div class="user-info">
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Administrateur</div>
+                    </div>
+                    <div class="user-avatar" role="img" aria-label="Avatar de Admin">AD</div>
+                </div>
             </header>
 
-            <section class="kpis">
-                <article class="card">
-                    <h2>Chiffre d'affaires</h2>
-                    <div class="value">€ 124 580</div>
-                    <div class="delta up">+12.4% ce mois</div>
+            <!-- KPIs -->
+            <section class="kpis" aria-label="Indicateurs clés">
+                <article class="kpi-card">
+                    <h2 class="kpi-label">Chiffre d'affaires</h2>
+                    <div class="kpi-value">€ 124 580</div>
+                    <div class="kpi-delta up">↑ +12.4% ce mois</div>
                 </article>
-                <article class="card">
-                    <h2>Commandes</h2>
-                    <div class="value">1 842</div>
-                    <div class="delta up">+8.1% ce mois</div>
+                <article class="kpi-card">
+                    <h2 class="kpi-label">Commandes</h2>
+                    <div class="kpi-value">1 842</div>
+                    <div class="kpi-delta up">↑ +8.1% ce mois</div>
                 </article>
-                <article class="card">
-                    <h2>Nouveaux clients</h2>
-                    <div class="value">312</div>
-                    <div class="delta warn">+1.9% ce mois</div>
+                <article class="kpi-card">
+                    <h2 class="kpi-label">Nouveaux clients</h2>
+                    <div class="kpi-value">312</div>
+                    <div class="kpi-delta warn">→ +1.9% ce mois</div>
                 </article>
-                <article class="card">
-                    <h2>Taux d'incident</h2>
-                    <div class="value">0.8%</div>
-                    <div class="delta down">-0.3 pt ce mois</div>
+                <article class="kpi-card">
+                    <h2 class="kpi-label">Taux d'incident</h2>
+                    <div class="kpi-value">0.8%</div>
+                    <div class="kpi-delta down">↓ -0.3 pt ce mois</div>
                 </article>
             </section>
 
+            <!-- Graphique + Activité -->
             <section class="content">
                 <div class="card">
-                    <h3 class="panel-title">Performance hebdomadaire</h3>
-                    <div class="chart">Zone graphique (intégrable avec Chart.js)</div>
+                    <div class="panel-header">
+                        <h3 class="panel-title">Performance hebdomadaire</h3>
+                        <span class="panel-badge">7 derniers jours</span>
+                    </div>
+                    <div class="chart" role="img" aria-label="Zone graphique">
+                        <div class="chart-icon">📈</div>
+                        <span>Zone graphique (intégrable avec Chart.js)</span>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <h3 class="panel-title">Activité récente</h3>
+                    <div class="panel-header">
+                        <h3 class="panel-title">Activité récente</h3>
+                        <span class="panel-badge">4 événements</span>
+                    </div>
                     <ul class="activity">
-                        <li>Nouvelle commande #4581 <small>Il y a 5 min</small></li>
-                        <li>Paiement confirmé #4579 <small>Il y a 18 min</small></li>
-                        <li>Nouveau client enregistré <small>Il y a 31 min</small></li>
-                        <li>Rapport mensuel généré <small>Il y a 1 h</small></li>
+                        <li>
+                            <div class="activity-dot new-order"></div>
+                            <div class="activity-text">
+                                Nouvelle commande #4581
+                                <small class="activity-time">Il y a 5 min</small>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-dot payment"></div>
+                            <div class="activity-text">
+                                Paiement confirmé #4579
+                                <small class="activity-time">Il y a 18 min</small>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-dot new-client"></div>
+                            <div class="activity-text">
+                                Nouveau client enregistré
+                                <small class="activity-time">Il y a 31 min</small>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-dot report"></div>
+                            <div class="activity-text">
+                                Rapport mensuel généré
+                                <small class="activity-time">Il y a 1 h</small>
+                            </div>
+                        </li>
                     </ul>
                 </div>
             </section>
 
+            <!-- Tableau de transactions -->
             <section class="card">
-                <h3 class="panel-title">Dernières transactions</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Référence</th>
-                            <th>Client</th>
-                            <th>Montant</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>#TRX-1208</td>
-                            <td>Entreprise Nova</td>
-                            <td>€ 2 450</td>
-                            <td><span class="badge success">Validé</span></td>
-                        </tr>
-                        <tr>
-                            <td>#TRX-1207</td>
-                            <td>Studio Atlas</td>
-                            <td>€ 890</td>
-                            <td><span class="badge pending">En attente</span></td>
-                        </tr>
-                        <tr>
-                            <td>#TRX-1206</td>
-                            <td>Global Tech</td>
-                            <td>€ 1 670</td>
-                            <td><span class="badge failed">Échoué</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="panel-header">
+                    <h3 class="panel-title">Dernières transactions</h3>
+                    <span class="panel-badge">3 entrées</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Client</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ref">#TRX-1208</td>
+                                <td>Entreprise Nova</td>
+                                <td class="amount">€ 2 450</td>
+                                <td><span class="badge success">Validé</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ref">#TRX-1207</td>
+                                <td>Studio Atlas</td>
+                                <td class="amount">€ 890</td>
+                                <td><span class="badge pending">En attente</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ref">#TRX-1206</td>
+                                <td>Global Tech</td>
+                                <td class="amount">€ 1 670</td>
+                                <td><span class="badge failed">Échoué</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
+
         </main>
     </div>
 </body>
