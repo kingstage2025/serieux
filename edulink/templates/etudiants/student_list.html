@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Étudiants · Edulink{% endblock %}
+{% block content %}
+<h1>Étudiants</h1>
+{% for classe in classes %}<h2>{{ classe.nom }} <small>{{ classe.niveau }}</small></h2>
+<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Matricule</th><th>Email</th></tr></thead><tbody>
+{% for student in students %}{% if student.classe_id == classe.id %}<tr><td>{{ student.prenom }} {{ student.nom }}</td><td>{{ student.matricule }}</td><td>{{ student.email }}</td></tr>{% endif %}{% empty %}<tr><td colspan="3">Aucun étudiant.</td></tr>{% endfor %}
+</tbody></table></div>{% empty %}<p>Aucune classe enregistrée.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Emploi du temps · Edulink{% endblock %}
+{% block content %}<h1>Emploi du temps</h1><div class="table-wrap"><table><thead><tr><th>Jour</th><th>Horaires</th><th>Matière</th><th>Classe</th><th>Salle</th><th>Professeur</th></tr></thead><tbody>
+{% for course in courses %}<tr><td>{{ course.get_jour_display }}</td><td>{{ course.heure_debut|time:"H:i" }} – {{ course.heure_fin|time:"H:i" }}</td><td>{{ course.matiere.nom }}</td><td>{{ course.classe }}</td><td>{{ course.salle }}</td><td>{{ course.professeur }}</td></tr>{% empty %}<tr><td colspan="6">Aucun cours programmé.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

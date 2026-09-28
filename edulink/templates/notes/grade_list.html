@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Notes · Edulink{% endblock %}
+{% block content %}<h1>Notes</h1><div class="table-wrap"><table><thead><tr><th>Étudiant</th><th>Matière</th><th>Note</th><th>Date</th></tr></thead><tbody>
+{% for item in notes %}<tr><td>{{ item.etudiant }}</td><td>{{ item.matiere.nom }}</td><td><strong>{{ item.note }}/20</strong></td><td>{{ item.date|date:"d/m/Y" }}</td></tr>{% empty %}<tr><td colspan="4">Aucune note enregistrée.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

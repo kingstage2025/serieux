@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord · Edulink{% endblock %}
+{% block content %}
+<h1>Bonjour {{ user.get_full_name|default:user.username }}</h1>
+<p class="lead">Bienvenue sur votre espace scolaire.</p>
+<div class="grid">
+  <a class="card tile" href="{% url 'student-list' %}"><h2>Étudiants</h2><p>Consulter les classes et les élèves.</p></a>
+  <a class="card tile" href="{% url 'grade-list' %}"><h2>Notes</h2><p>Suivre les résultats scolaires.</p></a>
+  <a class="card tile" href="{% url 'timetable' %}"><h2>Emploi du temps</h2><p>Voir les cours de la semaine.</p></a>
+</div>
+{% endblock %}
